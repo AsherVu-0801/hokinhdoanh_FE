@@ -1,38 +1,37 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import RequireAuth from "./components/RequireAuth";
+// src/App.tsx
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import RequireAuth from "./components/RequireAuth";
+import Layout from "./components/Layout";
+
+import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
 import ImportPage from "./pages/ImportPage";
 import ExportPage from "./pages/ExportPage";
 import InventoryPage from "./pages/InventoryPage";
 import ProductPage from "./pages/ProductPage";
-import LoginPage from "./pages/LoginPage";
-import Layout from "./components/Layout";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* PUBLIC ROUTE */}
+        {/* public */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* PROTECTED ROUTES */}
-        <Route
-          path="/"
-          element={
-            <RequireAuth>
-              <Layout />
-            </RequireAuth>
-          }
-        >
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="import" element={<ImportPage />} />
-          <Route path="export" element={<ExportPage />} />
-          <Route path="inventory" element={<InventoryPage />} />
-          <Route path="products" element={<ProductPage />} />
+        {/* protected */}
+        <Route element={<RequireAuth />}>
+          <Route element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="import" element={<ImportPage />} />
+            <Route path="export" element={<ExportPage />} />
+            <Route path="inventory" element={<InventoryPage />} />
+            <Route path="products" element={<ProductPage />} />
+          </Route>
         </Route>
 
+        {/* fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

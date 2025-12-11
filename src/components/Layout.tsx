@@ -1,28 +1,16 @@
+// src/components/Layout.tsx
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 
 export default function Layout() {
   return (
-    <div
-      style={{
-        background: "#fafafa",
-        minHeight: "100vh",
-      }}
-    >
+    <div className="app-shell">
       <Navbar />
-
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "20px auto",
-          background: "#fff",
-          padding: "20px",
-          borderRadius: "10px",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
-        }}
-      >
-        <Outlet />
-      </div>
+      <main className="app-main">
+        <div className="page-container">
+          <Outlet />
+        </div>
+      </main>
     </div>
   );
 }

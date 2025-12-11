@@ -1,12 +1,13 @@
-import React from "react";
-import { Navigate } from "react-router-dom";
+// src/components/RequireAuth.tsx
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
-export default function RequireAuth({ children }: { children: React.ReactNode }) {
-  const loggedIn = localStorage.getItem("loggedIn") === "true";
+export default function RequireAuth() {
+  const isLoggedIn = localStorage.getItem("loggedIn") === "true";
+  const location = useLocation();
 
-  if (!loggedIn) {
-    return <Navigate to="/login" replace />;
+  if (!isLoggedIn) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  return <>{children}</>;
+  return <Outlet />;
 }

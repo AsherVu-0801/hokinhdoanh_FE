@@ -5,84 +5,39 @@ export default function Navbar() {
 
   const handleLogout = () => {
     localStorage.removeItem("loggedIn");
-    navigate("/login", { replace: true });
-  };
-
-  const linkStyle: React.CSSProperties = {
-    padding: "10px 15px",
-    textDecoration: "none",
-    color: "#333",
-    fontWeight: 500,
-  };
-
-  const activeStyle: React.CSSProperties = {
-    ...linkStyle,
-    background: "#2e89ff",
-    color: "#fff",
-    borderRadius: "6px",
+    navigate("/login");
   };
 
   return (
-    <div
-      style={{
-        background: "#f0f4ff",
-        padding: "12px 20px",
-        display: "flex",
-        gap: "15px",
-        alignItems: "center",
-        borderBottom: "1px solid #ddd",
-      }}
-    >
-      <NavLink
-        to="/dashboard"
-        style={({ isActive }) => (isActive ? activeStyle : linkStyle)}
-      >
-        Dashboard
-      </NavLink>
+    <header className="navbar">
+      <div className="nav-inner">
+        <div className="nav-brand" onClick={() => navigate("/")}>
+          <span className="nav-logo">📱</span>
+          <span className="nav-title">Hộ Kinh Doanh</span>
+        </div>
 
-      <NavLink
-        to="/import"
-        style={({ isActive }) => (isActive ? activeStyle : linkStyle)}
-      >
-        Nhập hàng
-      </NavLink>
+        <nav className="nav-links">
+          <NavLink to="/" end className="nav-link">
+            Dashboard
+          </NavLink>
+          <NavLink to="/import" className="nav-link">
+            Nhập hàng
+          </NavLink>
+          <NavLink to="/export" className="nav-link">
+            Xuất hàng
+          </NavLink>
+          <NavLink to="/inventory" className="nav-link">
+            Tồn kho
+          </NavLink>
+          <NavLink to="/products" className="nav-link">
+            Sản phẩm
+          </NavLink>
+        </nav>
 
-      <NavLink
-        to="/export"
-        style={({ isActive }) => (isActive ? activeStyle : linkStyle)}
-      >
-        Xuất hàng
-      </NavLink>
-
-      <NavLink
-        to="/inventory"
-        style={({ isActive }) => (isActive ? activeStyle : linkStyle)}
-      >
-        Tồn kho
-      </NavLink>
-
-      <NavLink
-        to="/products"
-        style={({ isActive }) => (isActive ? activeStyle : linkStyle)}
-      >
-        Sản phẩm
-      </NavLink>
-
-      <div style={{ flexGrow: 1 }}></div>
-
-      <button
-        onClick={handleLogout}
-        style={{
-          background: "#ff4d4d",
-          color: "#fff",
-          border: "none",
-          padding: "8px 14px",
-          borderRadius: "6px",
-          cursor: "pointer",
-        }}
-      >
-        Đăng xuất
-      </button>
-    </div>
+        <button className="nav-logout" onClick={handleLogout}>
+          Đăng xuất
+        </button>
+      </div>
+    </header>
   );
 }
